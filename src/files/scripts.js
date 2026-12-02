@@ -1,6 +1,31 @@
 (function () {
     var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+    // Projects carousel: arrows slide one card at a time and hide when there is nothing further that way
+    var track = document.querySelector('.projects');
+    var prevBtn = document.querySelector('.carousel-prev');
+    var nextBtn = document.querySelector('.carousel-next');
+
+    function updateArrows() {
+        var max = track.scrollWidth - track.clientWidth;
+        var scrollable = max > 4;
+        prevBtn.hidden = nextBtn.hidden = !scrollable;
+        prevBtn.disabled = track.scrollLeft < 4;
+        nextBtn.disabled = track.scrollLeft > max - 4;
+    }
+
+    function slide(direction) {
+        var card = track.querySelector('.project');
+        var gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+        track.scrollBy({ left: direction * (card.offsetWidth + gap), behavior: reduceMotion ? 'auto' : 'smooth' });
+    }
+
+    prevBtn.addEventListener('click', function () { slide(-1); });
+    nextBtn.addEventListener('click', function () { slide(1); });
+    track.addEventListener('scroll', updateArrows, { passive: true });
+    window.addEventListener('resize', updateArrows);
+    updateArrows();
+
     // Age and years of experience, always up to date
     var YEAR_MS = 1000 * 3600 * 24 * 365.25;
     var age = (new Date() - new Date('1988-01-22T00:00:00')) / YEAR_MS;

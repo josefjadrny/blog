@@ -28,7 +28,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="files/styles.css?v=14">
+    <link rel="stylesheet" href="files/styles.css?v=15">
     <script>
         (function () {
             document.documentElement.classList.add('js');
@@ -45,7 +45,7 @@
             }
         })();
     </script>
-    <script src="files/scripts.js?v=13" defer></script>
+    <script src="files/scripts.js?v=14" defer></script>
 
     <script type="application/ld+json">
     {
@@ -370,7 +370,26 @@
                 <h2 class="section-title">Things I've built</h2>
             </div>
 
+            <div class="carousel">
             <div class="projects">
+                <article class="project reveal">
+                    <div class="project-top">
+                        <div class="project-title">
+                            <img class="project-logo" src="files/projects/hadley.svg" alt="" width="48" height="48">
+                            <div>
+                                <h3>Hadley</h3>
+                                <span class="project-tag">Open source</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p>An orchestrator that hands a big task to a crew of AI agents and keeps them working unattended, through usage limits and reboots. A lead agent, Mother, delegates to specialists defined in one shareable YAML file.</p>
+                    <ul class="chips chips-small"><li>Python</li><li>AI agents</li><li>MCP</li><li>PyPI</li></ul>
+                    <div class="project-links">
+                        <a href="https://github.com/josefjadrny/hadley" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+                        <a href="https://pypi.org/project/hadley/" target="_blank" rel="noopener">PyPI <span aria-hidden="true">↗</span></a>
+                    </div>
+                </article>
+
                 <article class="project reveal">
                     <div class="project-top">
                         <div class="project-title">
@@ -424,6 +443,9 @@
                         <a href="https://github.com/josefjadrny/js-idb" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
                     </div>
                 </article>
+            </div>
+            <button class="carousel-btn carousel-prev" type="button" aria-label="Previous projects" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <button class="carousel-btn carousel-next" type="button" aria-label="Next projects" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
             </div>
         </div>
     </section>
